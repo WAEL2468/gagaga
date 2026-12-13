@@ -2684,19 +2684,9 @@
       appleIcon.href = iconUrl;
       document.head.appendChild(appleIcon);
 
-      if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
-        const swCode = `
-          self.addEventListener('install', (e) => self.skipWaiting());
-          self.addEventListener('activate', (e) => e.waitUntil(clients.claim()));
-          self.addEventListener('fetch', (e) => {
-            e.respondWith(fetch(e.request).catch(() => new Response('Offline')));
-          });
-        `;
-        try {
-          const swBlob = new Blob([swCode], { type: 'application/javascript' });
-          navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
-        } catch (err) {}
-      }
+     if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
+  navigator.serviceWorker.register('./sw.js').catch(() => {});
+}
     }
 
     window.addEventListener('beforeinstallprompt', (e) => {
